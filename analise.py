@@ -27,7 +27,8 @@ def regra_da_maioria(X, k: int) -> np.ndarray:
         [0, 1, 2, 1, 0]    -> 0        (empate 2 a 2: o menor id)
     """
     # TODO: regra da maioria
-    raise NotImplementedError("TODO: regra da maioria")
+    X = np.asarray(X)
+    return np.stack([(X == i).sum(axis=1) for i in range(k)], axis=1).argmax(axis=1)
 
 
 def posicao_de_controle(p, gap: int) -> np.ndarray:
@@ -59,7 +60,18 @@ def teste_de_troca(modelo, X, p, gap: int, k: int) -> dict:
     muda_controle perto de 0.
     """
     # TODO: teste de troca
-    raise NotImplementedError("TODO: teste de troca")
+    X = np.asarray(X)
+    linhas = np.arange(len(X))
+    alvo = np.asarray(p) - gap
+    controle = posicao_de_controle(p, gap)
+    original = prever(modelo, X)
+    trocado = X.copy()
+    trocado[linhas, alvo] = (trocado[linhas, alvo] + 1) % k
+    segue = np.mean(prever(modelo, trocado) == trocado[linhas, alvo])
+    trocado_controle = X.copy()
+    trocado_controle[linhas, controle] = (trocado_controle[linhas, controle] + 1) % k
+    muda = np.mean(prever(modelo, trocado_controle) != original)
+    return {"segue_troca": float(segue), "muda_controle": float(muda)}
 
 
 # ----------------------------------------------------------------------------
