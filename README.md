@@ -1,7 +1,7 @@
 # Ponderada: um Transformer para o abM
 
-**Nome:** (seu nome)
-**Matrícula:** (sua matrícula)
+**Nome:** Carlos Icaro Kauã Coelho Paiva
+**Matrícula:** A2025.1A.0136
 
 ## Como rodar os testes
 
@@ -12,7 +12,7 @@ python -m pytest testes -q
 
 ---
 
-## O que fazer (apague esta seção na entrega, se quiser)
+## O que fazer 
 
 1. **Implemente os TODO**, sem mudar nada fora deles:
    - `modelo.py`: `codificacao_posicional`, `AtencaoMultiCabeca.forward` e `BlocoEncoder.forward`;
